@@ -179,13 +179,7 @@ h2.sec{font:400 clamp(15px,2.4vw,20px)/1.3 "Press Start 2P",monospace;margin:0 0
  </div>
 </main>
 
-<section class="band">
- <div class="wrap">
-  <h2 class="sec">Who's in the terminal</h2>
-  <p class="sub">Dallas, Los Angeles, New York, London, Dubai, Tokyo, then Honolulu. Each win unlocks the next airport, and each one is longer, busier and faster. Take a hit and the camera bag goes flying behind you: no camera bag, no boarding.</p>
-  <div class="grid" id="guide"></div>
- </div>
-</section>
+
 
 <script>
 {
@@ -1197,7 +1191,7 @@ function guideScene(c,it){const z=it[3],vw=288/z,vh=192/z,x=c.getContext('2d');x
  R(K.wall,0,0,vw,225);R(K.wallH,0,138,vw,4);R(K.base,0,192,vw,4);R(K.floorA,0,196,vw,29);for(let k=0;k<vw/20+1;k++)for(let r=0;r<3;r++)if((k+r)%2===0)R(K.floorB,k*20,196+r*10,20,10);R(K.floorH,0,196,vw,1);
  if(it[0]==='Gate change'){x.setTransform(z,0,0,z,0,0);R(K.wall,0,0,vw,vh);R(K.floorA,0,54,vw,10);it[4]();}else it[4]();
  g=pg}
-$('guide').innerHTML=GUIDE.map((it,i)=>`<article class="card"><canvas width="288" height="192" data-i="${i}"></canvas><div><span class="tag ${it[1]}">${{bad:'Hazard',good:'Power-up',meh:'Slowdown',me:'You'}[it[1]]}</span><h3>${it[0]}</h3><p>${it[2]}</p></div></article>`).join('');
+if($('guide'))$('guide').innerHTML=GUIDE.map((it,i)=>`<article class="card"><canvas width="288" height="192" data-i="${i}"></canvas><div><span class="tag ${it[1]}">${{bad:'Hazard',good:'Power-up',meh:'Slowdown',me:'You'}[it[1]]}</span><h3>${it[0]}</h3><p>${it[2]}</p></div></article>`).join('');
 const drawGuide=()=>document.querySelectorAll('#guide canvas').forEach(c=>guideScene(c,GUIDE[+c.dataset.i]));
 drawGuide();
 try{document.fonts&&document.fonts.load('6px "Press Start 2P"').then(drawGuide).catch(()=>{})}catch(e){}
